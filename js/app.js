@@ -40,21 +40,13 @@
   buttons.forEach(button => button.addEventListener('click', () => applyTheme(button.dataset.design, true)));
   applyTheme(initial);
   if (!allowSwitch) document.documentElement.style.scrollPaddingTop = '90px';
-  // Original mobile navigation and committee search.
+  // Original mobile navigation.
   const menu = document.querySelector('.menu');
   const nav = document.querySelector('.links');
   const closeMenu = () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); };
   menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(nav.classList.toggle('open'))));
   nav.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); menu.focus(); } });
-  const search = document.querySelector('#search');
-  const norm = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  search.addEventListener('input', () => {
-    const q = norm(search.value.trim()); let count = 0;
-    document.querySelectorAll('.person').forEach(person => { person.hidden = !norm(person.textContent).includes(q); if (!person.hidden) count++; });
-    if (q) document.querySelectorAll('.committees details').forEach(detail => detail.open = true);
-    const status = document.querySelector('#searchstatus'); status.hidden = !q; status.textContent = count + ' membre(s) trouvé(s).';
-  });
   // The site never persists registration data itself.
   const form = document.querySelector('#register');
   const notice = document.querySelector('#registration-notice');

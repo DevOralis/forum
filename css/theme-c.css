@@ -1,0 +1,33 @@
+:root[data-theme="c"]{--bg:#fff;--panel:#f3f5f3;--ink:#15333a;--muted:#4d6265;--line:#d7e0de;--accent:#ad412c;--button:#ad412c;--buttontext:#fff;--nav:#fff;--navtext:#15333a;--radius:0px}
+:root[data-theme="c"] .hero{background:#f3f5f3;border-bottom:1px solid var(--line);padding:30px 0 0}
+:root[data-theme="c"] .hero .kicker{margin:0}
+:root[data-theme="c"] .hero h1{font-size:clamp(2.8rem,5.4vw,5.4rem);text-transform:uppercase;font-weight:900;letter-spacing:-.07em}
+:root[data-theme="c"] .hero h1 em{color:var(--accent);font-style:normal}
+:root[data-theme="c"] .herohead{display:grid;grid-template-columns:1.5fr .65fr;gap:35px;align-items:end;padding:30px 0}
+:root[data-theme="c"] .hero .sub{font-size:1.14rem}
+:root[data-theme="c"] .heroimage{height:clamp(230px,30vw,420px);overflow:hidden;position:relative}
+:root[data-theme="c"] .heroimage img{object-position:center 60%}
+:root[data-theme="c"] .heroimage .tag{position:absolute;bottom:0;right:0;background:#ad412c;color:white;font-size:1.1rem;font-weight:800;padding:15px 24px}
+:root[data-theme="c"] .factbar{border-left:1px solid var(--line)}
+:root[data-theme="c"] .axisgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+:root[data-theme="c"] .axis, :root[data-theme="c"] .axis:last-child{border:1px solid var(--line);border-top:4px solid var(--accent);padding:0 18px;background:#fff}
+:root[data-theme="c"] .axis:nth-child(5){grid-column:1/-1}
+:root[data-theme="c"] .axis summary{align-items:flex-start}
+:root[data-theme="c"] .axisbody{padding-left:0}
+:root[data-theme="c"] .axisnum{font-size:1.7rem}
+:root[data-theme="c"] .axistitle strong{font-size:1.17rem}
+:root[data-theme="c"] .section h2{font-weight:800;letter-spacing:-.055em}
+:root[data-theme="c"] .kicker{display:flex;align-items:center;gap:10px}
+:root[data-theme="c"] .kicker:before{content:"";height:2px;width:28px;background:var(--accent)}
+:root[data-theme="c"] .milestone{border-top:5px solid #ad412c}
+:root[data-theme="c"] .call{background:#f3f5f3}
+:root[data-theme="c"] .registration{background:#edf3f1}
+:root[data-theme="c"] .footnote{color:var(--muted)}
+:root[data-theme="c"] .footer{border-top:5px solid #ad412c}
+@media(max-width:800px){
+:root[data-theme="c"] .herohead, :root[data-theme="c"] .axisgrid{grid-template-columns:1fr;gap:15px}
+:root[data-theme="c"] .herohead{padding:20px 0}
+:root[data-theme="c"] .axis:nth-child(5){grid-column:auto}
+:root[data-theme="c"] .heroimage{height:240px}
+:root[data-theme="c"] .hero h1{font-size:clamp(2.6rem,9vw,4.5rem)}
+}

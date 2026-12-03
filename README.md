@@ -36,7 +36,7 @@ Cette option ouvre Google Forms dans un nouvel onglet : ce projet ne contient pa
 
 ## Déployer gratuitement sur GitHub Pages
 
-Le workflow `.github/workflows/pages.yml` déploie automatiquement le site sur GitHub Pages après chaque push sur `main`. Dans Settings > Pages, sélectionnez **GitHub Actions** comme source si ce n’est pas déjà fait. L’URL du site sera `https://devoralis.github.io/forum/`.
+Le workflow `.github/workflows/pages.yml` déploie automatiquement le site sur GitHub Pages après chaque push sur `main`. Dans Settings > Pages, sélectionnez **GitHub Actions** comme source et enregistrez le réglage. L’URL du site sera `https://devoralis.github.io/forum/`.
 
 Après le premier déploiement, testez la navigation, les trois styles et les inscriptions configurées.
 

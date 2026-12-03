@@ -5,6 +5,6 @@ window.ATLANTIC_CONFIG = Object.freeze({
   // Facultatif : URL PUBLIQUE du formulaire Google Forms, jamais celle du tableur privé.
   registrationFormUrl: '',
   // URL publique du déploiement Apps Script /exec, jamais une URL du tableur.
-  // Laisser vide jusqu’à validation de l’information sur les données et déploiement du script.
-  registrationEndpointUrl: ''
+  // Point d’entrée public Apps Script ; le tableur reste privé.
+  registrationEndpointUrl: 'https://script.google.com/macros/s/AKfycbzTOEyGkcETvxHA7kLhuKoUbrVeDr9ExricKyWkBI8Hsx6Byp9vVhA3iBu0ml_WcQ9AOg/exec'
 });

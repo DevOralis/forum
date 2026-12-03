@@ -1,5 +1,5 @@
 const CONFIG = Object.freeze({
-  spreadsheetId: '1Pr2804OWtINGRm_sRWOGAS_fxNzT5x3S9hZWcVSsPLI',
+  spreadsheetId: '1SrNBO-DD3ZJnPucWyCWiomxH0ZxP9rEvW1cXAk6V_wY',
   sheetName: 'Inscriptions',
   retentionDays: 60,
   duplicateWindowSeconds: 120

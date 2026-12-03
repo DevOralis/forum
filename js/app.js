@@ -164,6 +164,7 @@
       notice.textContent = 'Configuration du formulaire invalide : les inscriptions sont suspendues. Contactez l’organisation.';
       form.querySelector('button[type="submit"]').disabled = true;
     } else {
+      notice.textContent = 'Mode démonstration : aucune inscription n’est transmise ni enregistrée. Le lien vers le formulaire officiel sera activé par les organisateurs.';
       form.addEventListener('submit', e => { e.preventDefault(); const status = document.querySelector('#formstatus'); status.hidden = false; status.textContent = 'Formulaire validé en mode démonstration. Aucune inscription ni donnée envoyée ou enregistrée.'; });
       form.querySelector('button[type="submit"]').disabled = false;
     }

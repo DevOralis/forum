@@ -24,15 +24,19 @@ registrationFormUrl: ''
 
 ## Inscriptions (aucune base de données)
 
-Par défaut, le formulaire est une démonstration. Aucune donnée personnelle n’est enregistrée ou transmise. Pour ouvrir les inscriptions réelles sans serveur :
+Par défaut, le formulaire est une démonstration. Aucune donnée personnelle n’est enregistrée ou transmise. Pour utiliser un Google Form, associez ses réponses à un Google Sheets **privé**, puis copiez le lien de réponse public (pas le lien de modification du formulaire ni du tableur) dans `registrationFormUrl` de `js/config.js`.
 
-1. Créez un formulaire Google Forms avec les champs validés par les organisateurs.
-2. Dans Réponses, associez-le à un Google Sheets **privé** ; vérifiez les permissions, la politique de collecte et les exigences CNDP applicables.
-3. Publiez le formulaire pour le public prévu et copiez son lien de réponse (pas le lien de modification, ni celui du tableur).
-4. Collez ce lien dans `registrationFormUrl` de `js/config.js`. Le formulaire de démonstration sera remplacé par un bouton vers le formulaire officiel. Les réponses pourront être exportées depuis Google Sheets au format Excel ou CSV.
-5. Testez une inscription réelle avec un compte de test et vérifiez la présence de la ligne dans Sheets avant publication.
+### Enregistrement direct du formulaire du site dans Google Sheets
 
-Cette option ouvre Google Forms dans un nouvel onglet : ce projet ne contient pas de backend ni de script Apps Script, et ne prétend pas enregistrer les données directement depuis son formulaire HTML. Ne placez jamais la liste des inscrits dans GitHub. Aucun secret n’est nécessaire dans le code.
+Le backend `apps-script/Code.gs` permet d’enregistrer le formulaire du site dans l’onglet `Inscriptions` du tableur configuré. Le tableur doit rester **Restreint** ; seul le déploiement Apps Script est public.
+
+1. Connectez-vous au compte propriétaire du tableur et ouvrez **Extensions > Apps Script**.
+2. Remplacez le contenu de `Code.gs` par le fichier `apps-script/Code.gs`, enregistrez, puis exécutez `setup()` et autorisez le script. Cela crée l’onglet et une purge quotidienne des inscriptions de plus de 60 jours.
+3. Dans **Déployer > Nouveau déploiement**, choisissez **Application Web**, exécutez en tant que propriétaire et autorisez l’accès à **Tout le monde**. Cela rend le point de réception public, pas le tableur.
+4. Copiez l’URL de déploiement se terminant par `/exec` dans `registrationEndpointUrl` de `js/config.js`. Laissez `registrationFormUrl` vide pour utiliser le formulaire du site.
+5. Validez le texte d’information affiché, faites un test avec des données fictives, puis vérifiez l’enregistrement dans l’onglet privé.
+
+Le point de réception applique une validation des champs, un champ anti-robot et un délai anti-doublon par adresse e-mail. Comme tout endpoint public, il peut recevoir des soumissions abusives ; surveillez l’onglet et désactivez le déploiement si nécessaire. Ne placez jamais la liste des inscrits dans GitHub. Vérifiez les permissions, les règles de collecte et les exigences CNDP applicables avant l’ouverture.
 
 ## Déployer gratuitement sur GitHub Pages
 

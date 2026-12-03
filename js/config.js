@@ -3,6 +3,8 @@ window.ATLANTIC_CONFIG = Object.freeze({
   defaultTheme: 'b', // a = Horizon, b = Atlantic, c = Noun
   showThemeSwitcher: true, // false pour figer le design choisi ci-dessus
   // Facultatif : URL PUBLIQUE du formulaire Google Forms, jamais celle du tableur privé.
-  // Tant que cette valeur est vide, les inscriptions restent en démonstration.
-  registrationFormUrl: ''
+  registrationFormUrl: '',
+  // URL publique du déploiement Apps Script /exec, jamais une URL du tableur.
+  // Laisser vide jusqu’à validation de l’information sur les données et déploiement du script.
+  registrationEndpointUrl: ''
 });

@@ -13,16 +13,12 @@ const HEADERS = [
   'Institution / organisation',
   'Fonction',
   'Pays',
-  'Catégorie'
+  'Catégorie',
+  'Précision de la catégorie'
 ];
 
 const CATEGORIES = new Set([
-  'Enseignant-chercheur',
-  'Doctorant / étudiant',
-  'Expert / praticien',
-  'Représentant institutionnel',
-  'Invité',
-  'Autre'
+  'institutional', 'expert', 'project', 'company', 'guest', 'researcher', 'other'
 ]);
 
 function setup() {
@@ -37,12 +33,14 @@ function setup() {
     sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
     sheet.setFrozenRows(1);
   } else {
-    const firstRow = sheet.getRange(1, 1, 1, HEADERS.length).getValues()[0];
+    const firstRow = sheet.getRange(1, 1, 1, Math.max(sheet.getLastColumn(), HEADERS.length)).getValues()[0];
     if (firstRow.every(value => value === '')) {
       sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
       sheet.setFrozenRows(1);
-    } else if (HEADERS.some((header, index) => firstRow[index] !== header)) {
+    } else if (HEADERS.slice(0, 8).some((header, index) => firstRow[index] !== header)) {
       throw new Error('La première ligne de l’onglet Inscriptions doit contenir les en-têtes attendus.');
+    } else if (firstRow[8] !== HEADERS[8]) {
+      sheet.getRange(1, 9).setValue(HEADERS[8]);
     }
   }
 
@@ -78,7 +76,9 @@ function doPost(event) {
     institution: field_(parameters.institution, 150),
     fonction: field_(parameters.fonction, 150),
     pays: field_(parameters.pays, 150),
-    categorie: field_(parameters.categorie, 80)
+    categorie: field_(parameters.categorie, 40),
+    categorieLabel: field_(parameters.categorieLabel, 100),
+    otherCategory: field_(parameters.otherCategory, 150)
   };
 
   if (!registration.nom || !registration.prenom || !registration.email ||
@@ -86,6 +86,12 @@ function doPost(event) {
       parameters.consent !== 'on') {
     return response_(nonce, false, 'Vérifiez les champs obligatoires et votre accord sur l’utilisation des données.');
   }
+
+  const isOtherCategory = registration.categorie === 'other';
+  if (isOtherCategory && !registration.otherCategory) {
+    return response_(nonce, false, 'Précisez votre catégorie de participant.');
+  }
+  if (!isOtherCategory) registration.otherCategory = '';
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(registration.email) ||
       !CATEGORIES.has(registration.categorie)) {
@@ -115,7 +121,8 @@ function doPost(event) {
       safeCell_(registration.institution),
       safeCell_(registration.fonction),
       safeCell_(registration.pays),
-      safeCell_(registration.categorie)
+      safeCell_(registration.categorieLabel || registration.categorie),
+      safeCell_(registration.otherCategory)
     ]);
     cache.put(duplicateKey, '1', CONFIG.duplicateWindowSeconds);
     return response_(nonce, true, 'Votre inscription a bien été enregistrée.');

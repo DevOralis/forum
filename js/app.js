@@ -57,7 +57,7 @@
     main.insertBefore(section, anchor);
   }
   const additions = document.createElement('style');
-  additions.textContent = '.arabic-title{margin:-8px 0 22px;font-family:Arial,sans-serif;font-size:clamp(1.35rem,2.5vw,2.1rem);font-weight:700;line-height:1.2;letter-spacing:0;color:var(--accent)}.document-links{display:flex;flex-wrap:wrap;gap:12px}.document-links .btn{min-width:250px}.documents{background:var(--panel)}';
+  additions.textContent = '.arabic-title{margin:-4px 0 24px;max-width:950px;font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,Arial,sans-serif;font-size:clamp(1.8rem,4vw,3.6rem);font-weight:800;line-height:1.25;letter-spacing:0;color:var(--accent);direction:rtl;text-align:left}.document-links{display:flex;flex-wrap:wrap;gap:12px}.document-links .btn{min-width:250px}.documents{background:var(--panel)}';
   document.head.append(additions);
   document.title = `${arabicTitle} — Forum international de l’investissement 2026`;
   const urlTheme = new URLSearchParams(location.search).get('theme');

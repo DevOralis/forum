@@ -116,7 +116,9 @@
       field.className = 'field full';
       field.id = 'other-category-field';
       field.innerHTML = '<label for="other-category"></label><input id="other-category" maxlength="150" type="text">';
-      form.querySelector('.fields').append(field);
+      const categoryField = select.closest('.field');
+      if (categoryField) categoryField.after(field);
+      else form.querySelector('.fields').append(field);
     }
     field.querySelector('label').textContent = data.registration.fields.other;
     const input = field.querySelector('input');

@@ -112,7 +112,7 @@
     consentField.className = 'field full consent-field';
     const privacy = document.createElement('p');
     privacy.className = 'visualnote';
-    privacy.textContent = 'Les informations collectées (nom, prénom, e-mail, institution, fonction, pays et catégorie) servent uniquement à gérer votre inscription. Elles sont stockées dans un tableur privé et supprimées 60 jours après leur envoi. Pour toute demande, contactez atlanticcolloque@gmail.com.';
+    privacy.textContent = 'Les informations collectées (nom, prénom, e-mail, institution, fonction, pays et catégorie) servent uniquement à gérer votre inscription. Elles sont stockées dans un tableur privé. Pour toute demande, contactez atlanticcolloque@gmail.com.';
     const consent = document.createElement('input');
     consent.id = 'consent';
     consent.name = 'consent';

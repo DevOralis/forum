@@ -7,7 +7,8 @@
     script.onerror = reject;
     document.head.append(script);
   });
-  await Promise.all(['js/i18n.js', 'js/i18n/fr.js', 'js/i18n/ar.js', 'js/i18n/en.js'].map(loadScript));
+  await loadScript('js/i18n.js');
+  for (const dictionary of ['js/i18n/fr.js', 'js/i18n/ar.js', 'js/i18n/en.js']) await loadScript(dictionary);
   const i18n = window.ATLANTIC_I18N;
   const config = window.ATLANTIC_CONFIG || {};
   const names = { a: 'Horizon', b: 'Atlantic', c: 'Noun' };

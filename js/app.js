@@ -80,6 +80,7 @@
   const form = document.querySelector('#register');
   const notice = document.querySelector('#registration-notice');
   const official = document.querySelector('#official-registration');
+  form.querySelector('button[type="submit"]').textContent = 'S’inscrire';
   let officialUrl = null;
   let endpointUrl = null;
   let endpointInvalid = false;
@@ -144,7 +145,7 @@
     document.body.append(responseFrame);
 
     submitButton.disabled = false;
-    notice.textContent = 'Les inscriptions utilisent le formulaire du site. Les données sont conservées 60 jours. Contact : atlanticcolloque@gmail.com.';
+    notice.textContent = 'Contact : atlanticcolloque@gmail.com.';
 
     let activeNonce = null;
     let timeoutId = null;
@@ -184,7 +185,8 @@
       timeoutId = window.setTimeout(() => {
         if (!activeNonce) return;
         activeNonce = null;
-        status.textContent = 'L’envoi n’a pas pu être confirmé. Réessayez ou contactez l’organisation.';
+        status.hidden = true;
+        status.textContent = '';
         submitButton.disabled = false;
       }, 45000);
     });

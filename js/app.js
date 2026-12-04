@@ -8,6 +8,7 @@
   const storageKey = 'atlantic2026.theme';
   const hero = document.querySelector('#accueil');
   const buttons = [...document.querySelectorAll('[data-design]')];
+  const arabicTitle = 'المنتدى الدولي للاستثمار';
   let activeTheme = 'b';
   const savedTheme = () => { try { return localStorage.getItem(storageKey); } catch { return null; } };
   function applyTheme(theme, remember = false) {
@@ -21,6 +22,7 @@
       document.querySelector('#axes-layout').classList.toggle('axes-layout', theme === 'a');
       document.querySelector('#axes-list').classList.toggle('axisgrid', theme === 'c');
       activeTheme = theme;
+      ensureArabicTitle();
       if (remember && anchor && anchor !== hero && Number.isFinite(oldTop)) {
         const shift = anchor.getBoundingClientRect().top - oldTop;
         if (shift) window.scrollBy({top: shift, behavior: 'instant'});
@@ -33,12 +35,39 @@
       document.querySelector('#designstatus').textContent = 'Design ' + names[theme] + ' sélectionné.';
     }
   }
+  function ensureArabicTitle() {
+    const heading = hero?.querySelector('h1');
+    if (!heading || hero.querySelector('.arabic-title')) return;
+    const title = document.createElement('p');
+    title.className = 'arabic-title';
+    title.dir = 'rtl';
+    title.lang = 'ar';
+    title.textContent = arabicTitle;
+    heading.insertAdjacentElement('afterend', title);
+  }
+  function addDocumentsSection() {
+    const main = document.querySelector('#main');
+    const anchor = document.querySelector('#institutions');
+    if (!main || !anchor || document.querySelector('#documents')) return;
+    const section = document.createElement('section');
+    section.className = 'section documents';
+    section.id = 'documents';
+    section.innerHTML = `<div class="wrap"><span class="kicker">08 / Documents officiels</span><h2>Propositions d’emblème du Forum.</h2><p class="lead">Consultez les propositions graphiques officielles en français et en arabe.</p><div class="document-links"><a class="btn" href="documents/proposition-embleme-4-investissement-fr.pdf" target="_blank" rel="noopener">Proposition française (PDF) ↗</a><a class="btn secondary" href="documents/proposition-embleme-4-investissement-ar.pdf" target="_blank" rel="noopener" dir="rtl">المقترح باللغة العربية (PDF) ↗</a></div></div>`;
+    anchor.querySelector('.kicker').textContent = '09 / Identité institutionnelle';
+    main.insertBefore(section, anchor);
+  }
+  const additions = document.createElement('style');
+  additions.textContent = '.arabic-title{margin:-8px 0 22px;font-family:Arial,sans-serif;font-size:clamp(1.35rem,2.5vw,2.1rem);font-weight:700;line-height:1.2;letter-spacing:0;color:var(--accent)}.document-links{display:flex;flex-wrap:wrap;gap:12px}.document-links .btn{min-width:250px}.documents{background:var(--panel)}';
+  document.head.append(additions);
+  document.title = `${arabicTitle} — Forum international de l’investissement 2026`;
   const urlTheme = new URLSearchParams(location.search).get('theme');
   const previous = savedTheme();
   const initial = !allowSwitch ? defaultTheme : valid(urlTheme) ? urlTheme : valid(previous) ? previous : defaultTheme;
   document.querySelector('#designbar').hidden = !allowSwitch;
   buttons.forEach(button => button.addEventListener('click', () => applyTheme(button.dataset.design, true)));
   applyTheme(initial);
+  ensureArabicTitle();
+  addDocumentsSection();
   if (!allowSwitch) document.documentElement.style.scrollPaddingTop = '90px';
   // Original mobile navigation.
   const menu = document.querySelector('.menu');
